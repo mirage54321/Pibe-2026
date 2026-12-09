@@ -2,11 +2,11 @@ package frc4388.utility.controller;
 
 import edu.wpi.first.wpilibj.Joystick;
 
-/**
- * This is a wrapper for the WPILib Joystick class that represents an XBox 
- * controller.
- * @author frc1675
- */
+
+
+
+
+
 public class XboxController implements IHandController
 {
 	public static final int LEFT_X_AXIS = 0;
@@ -52,34 +52,34 @@ public class XboxController implements IHandController
 
 	private Joystick m_stick;
 
-	/**
-     * Add your docs here.
-     */
+	
+
+
 	public XboxController(int portNumber){
 		m_stick = new Joystick(portNumber);
 	}
 
-	/**
-     * Add your docs here.
-     */
+	
+
+
 	public Joystick getJoyStick() {
 		return m_stick;
 	}
 	
-	/**
-	 * Checks if the input falls within the deadzone.
-	 * @param input from an axis on the controller
-	 * @return true if input falls in deadzone, false if input falls outside deadzone
-	 */
+	
+
+
+
+
 	private boolean inDeadZone(double input){
 		return (Math.abs(input) < DEADZONE);
 	}
 
-	/**
-	 * Updates an input to have a deadzone around the 0 position
-	 * @param input from an axis on the controller
-	 * @return updated input
-	 */
+	
+
+
+
+
 	private double getAxisWithDeadZoneCheck(double input){
 		if(inDeadZone(input)){
 			return 0.0;       
@@ -152,10 +152,10 @@ public class XboxController implements IHandController
 		return getAxisWithDeadZoneCheck(m_stick.getRawAxis(RIGHT_TRIGGER_AXIS)); 
 	}
 
-	/**
-	 * Get the angle input from the dpad.
-	 * @return -1 if nothing is pressed, or the angle of the button pressed. 0 = up, 90 = right, etc.
-	 */
+	
+
+
+
 	public int getDpadAngle() {
 		return m_stick.getPOV(0);
 	}

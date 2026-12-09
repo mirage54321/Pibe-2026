@@ -37,7 +37,7 @@ public class FaultCANCoder implements Queryable {
             );
         }
 
-        // faults
+        
         if (cancoder.getFault_Hardware().getValue() == Boolean.TRUE) {
             s.addReport(ReportLevel.ERROR, "Hardware fault detected");
         }
@@ -54,7 +54,7 @@ public class FaultCANCoder implements Queryable {
             s.addReport(ReportLevel.ERROR, "Unlicensed feature in use");
         }
     
-        // sticky faults
+        
         if (cancoder.getStickyFault_Hardware().getValue() == Boolean.TRUE) {
             s.addReport(ReportLevel.ERROR, "[STICKY] Hardware fault detected");
         }

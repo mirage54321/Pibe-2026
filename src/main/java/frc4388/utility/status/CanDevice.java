@@ -20,7 +20,7 @@ public class CanDevice {
 
 
     private boolean isAlive() {
-        return true; //TODO: Link this with Device Finder
+        return true; 
     }
 
     public String getName() {
@@ -31,17 +31,17 @@ public class CanDevice {
         System.out.println(getName() + " - " + str);
     }
 
-    // public Status queryStatus() {
-    //      Status s = new Status();
+    
+    
 
-    //     s.addReport(ReportLevel.INFO, "TODO");
+    
 
-    //     return s;
-    // }
+    
+    
 
     public Status diagnosticStatus() {
         Status s = new Status();
-        //TODO
+        
         s.addReport(ReportLevel.INFO, "Add CAN magic here");
         boolean isAlive = isAlive();
         s.addReport(isAlive ? ReportLevel.INFO : ReportLevel.ERROR, "Is Alive: " + isAlive);

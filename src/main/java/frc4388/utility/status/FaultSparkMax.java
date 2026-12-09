@@ -39,7 +39,7 @@ public class FaultSparkMax implements Queryable {
         s.addReport(ReportLevel.INFO, "Forward soft limit: " + motor.getForwardSoftLimit().isReached());
         s.addReport(ReportLevel.INFO, "Reverse soft limit: " + motor.getReverseSoftLimit().isReached());
 
-        // faults
+        
         Faults faults = motor.getFaults();
         if(faults.can) {
             s.addReport(ReportLevel.ERROR, "CAN Fault (Joe Johnson)");

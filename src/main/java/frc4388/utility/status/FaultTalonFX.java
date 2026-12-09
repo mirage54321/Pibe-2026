@@ -47,7 +47,7 @@ public class FaultTalonFX implements Queryable {
         s.addReport(ReportLevel.INFO, "Velocity: " + motor.getVelocity());
         s.addReport(ReportLevel.INFO, "Acceleration: " + motor.getAcceleration());
 
-        // faults<
+        
         if (motor.getFault_BootDuringEnable().getValue() == Boolean.TRUE) {
             s.addReport(ReportLevel.ERROR, "Device booted while enabled");
         }
@@ -98,7 +98,7 @@ public class FaultTalonFX implements Queryable {
         }
   
 
-        // sticky faults
+        
         if (motor.getStickyFault_BootDuringEnable().getValue() == Boolean.TRUE) {
             s.addReport(ReportLevel.ERROR, "[STICKY] Device booted while enabled");
         }

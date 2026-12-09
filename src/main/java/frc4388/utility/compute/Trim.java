@@ -1,6 +1,6 @@
-// Copyright (c) FIRST and other WPILib contributors.
-// Open Source Software; you can modify and/or share it under the terms of
-// the WPILib BSD license file in the root directory of this project.
+
+
+
 
 package frc4388.utility.compute;
 
@@ -12,10 +12,10 @@ import edu.wpi.first.networktables.GenericEntry;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 
-/**
- * Reboot persistant Trims.
- * @author Zachary Wilke
- */
+
+
+
+
 public class Trim {
     private static ArrayList<Trim> trims = new ArrayList<Trim>();
     private static ShuffleboardTab trimTab = Shuffleboard.getTab("Trims");
@@ -31,15 +31,15 @@ public class Trim {
 
     private GenericEntry trimElement = null;
 
-    /**
-     * Creates a variably Trim with a given name, upper and lower bounds, step size and intial value
-     * @param trimName please keep the trim name without special symbols
-     * @param upperBound the upper limit inclusive
-     * @param lowerBound the lower limit inclusive
-     * @param step the step size
-     * @param inital the inital value, will get overridden if the persistant trim exists on disk.
-     * @param persistnat Weather the trim is persistant or not
-     */
+    
+
+
+
+
+
+
+
+
     public Trim(String trimName, double upperBound, double lowerBound, double step, double inital, boolean persistant) {
         this.trimName = trimName;
         this.upperBound = upperBound;
@@ -53,14 +53,14 @@ public class Trim {
         trims.add(this);
     }
 
-    /**
-     * Creates a non-Trim with a given name, upper and lower bounds, step size and intial value
-     * @param trimName please keep the trim name without special symbols
-     * @param upperBound the upper limit inclusive
-     * @param lowerBound the lower limit inclusive
-     * @param step the step size
-     * @param inital the inital value, will get overridden if the persistant trim exists on disk.
-     */
+    
+
+
+
+
+
+
+
     public Trim(String trimName, double upperBound, double lowerBound, double step, double inital) {
         this.trimName = trimName;
         this.upperBound = upperBound;
@@ -118,7 +118,7 @@ public class Trim {
             }
             return true;
         } catch (Exception e) {
-            // e.printStackTrace();
+            
             System.out.println("TRIMS: Unable to read trim file `" + trimName + "`, using current value...");
             return false;
         }
@@ -130,7 +130,7 @@ public class Trim {
             stream.write(DataUtils.doubleToByteArray(currentValue));
             modified = false;
         } catch (Exception e) {
-            // e.printStackTrace();
+            
             System.out.println("TRIMS: Unable to write to trim file `" + trimName + "`!?!");
         }
     }

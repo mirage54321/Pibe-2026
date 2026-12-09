@@ -55,7 +55,7 @@ public class FaultPidgeon2 implements Queryable {
         s.addReport(ReportLevel.INFO, "Magnomiter Z: " + pigeon2.getMagneticFieldZ());
 
 
-        // faults
+        
         if (pigeon2.getFault_BootDuringEnable().getValue() == Boolean.TRUE) {
             s.addReport(ReportLevel.ERROR, "Device booted while enabled");
         }
@@ -103,7 +103,7 @@ public class FaultPidgeon2 implements Queryable {
         s.addReport(ReportLevel.ERROR, "Unlicensed feature in use");
         }
 
-        // sticky faults
+        
         if (pigeon2.getStickyFault_BootDuringEnable().getValue() == Boolean.TRUE) {
         s.addReport(
             ReportLevel.ERROR, "[STICKY] Device booted while enabled");

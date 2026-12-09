@@ -24,9 +24,9 @@ public class JankCoder {
     }
 
     public void update() {
-        // if(!m_encoder.isConnected()) {
-        //     return;
-        // }
+        
+        
+        
             
         if(!loaded_rotations) {
             loadRotations();
@@ -74,7 +74,7 @@ public class JankCoder {
         try (FileOutputStream stream = new FileOutputStream("/home/lvuser/encoder" + m_encoder.getSourceChannel())) {
             stream.write(DataUtils.intToByteArray(rotations));
         } catch (Exception e) {
-            // e.printStackTrace();
+            
             System.out.println("ENCODER: Unable to write to trim file `" + m_encoder.getSourceChannel() + "`!?!");
         }
     }
@@ -87,16 +87,16 @@ public class JankCoder {
             int fileValue = DataUtils.byteArrayToInt(stream.readNBytes(4));
             
             rotations = fileValue;
-            // clampModify();
-            // modified = false;
+            
+            
 
-            // if (fileValue != currentValue) {
-            //     // System.out.println("TRIMS: Loaded trim `" + trimName + "` has a value that is higher than or less than the bounds set for the trim, clamping...");
-            //     // modified = true;
-            // }
+            
+            
+            
+            
             return true;
         } catch (Exception e) {
-            // e.printStackTrace();
+            
             System.out.println("ENCODER: Unable to read encoder `" + m_encoder.getSourceChannel() + "`, using current value...");
             return false;
         }
