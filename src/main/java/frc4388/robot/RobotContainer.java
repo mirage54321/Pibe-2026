@@ -35,7 +35,7 @@ public class RobotContainer {
 
         tankDrive.setDefaultCommand(new RunCommand(() -> {
             
-            tankDrive.drive(-driverController.getLeftY(), -driverController.getRightY());
+            tankDrive.drive(driverController.getLeftY(), driverController.getRightY());
         }, tankDrive).withName("Tank Drive Default Command"));
 
         configureAutoChooser();
